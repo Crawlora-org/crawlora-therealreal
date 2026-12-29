@@ -1,0 +1,581 @@
+{
+  "platform": "therealreal",
+  "operationCount": 11,
+  "operationIds": [
+    "therealreal-autocomplete",
+    "therealreal-categories",
+    "therealreal-category",
+    "therealreal-collection",
+    "therealreal-collections",
+    "therealreal-conditions",
+    "therealreal-designer",
+    "therealreal-designers",
+    "therealreal-listing",
+    "therealreal-search",
+    "therealreal-similar"
+  ],
+  "methods": {
+    "autocomplete": "therealreal-autocomplete",
+    "categories": "therealreal-categories",
+    "category": "therealreal-category",
+    "collection": "therealreal-collection",
+    "collections": "therealreal-collections",
+    "conditions": "therealreal-conditions",
+    "designer": "therealreal-designer",
+    "designers": "therealreal-designers",
+    "listing": "therealreal-listing",
+    "search": "therealreal-search",
+    "similar": "therealreal-similar"
+  },
+  "operations": {
+    "therealreal-autocomplete": {
+      "id": "therealreal-autocomplete",
+      "method": "GET",
+      "path": "/therealreal/autocomplete",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial free-text query to get search-box suggestions for",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "gucci"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-categories": {
+      "id": "therealreal-categories",
+      "method": "GET",
+      "path": "/therealreal/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-category": {
+      "id": "therealreal-category",
+      "method": "GET",
+      "path": "/therealreal/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "on_sale",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "available",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "newest",
+            "lowest_price",
+            "highest_price",
+            "sold",
+            "most_obsessed"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category permalink path, from the categories endpoint's permalink field",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "women/handbags"
+        },
+        {
+          "description": "Only return items currently marked down from their original price",
+          "in": "query",
+          "name": "on_sale",
+          "type": "boolean"
+        },
+        {
+          "description": "Only return items currently available to purchase (excludes sold and waitlisted items)",
+          "in": "query",
+          "name": "available",
+          "type": "boolean"
+        },
+        {
+          "description": "Result order. Default newest. A cursor only continues the sort it came from",
+          "enum": [
+            "newest",
+            "lowest_price",
+            "highest_price",
+            "sold",
+            "most_obsessed"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_after. Omit for the first page",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-collection": {
+      "id": "therealreal-collection",
+      "method": "GET",
+      "path": "/therealreal/collection",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Collection slug, from the collections endpoint's slug field",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "on-sale-now"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_after. Omit for the first page",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-collections": {
+      "id": "therealreal-collections",
+      "method": "GET",
+      "path": "/therealreal/collections",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-conditions": {
+      "id": "therealreal-conditions",
+      "method": "GET",
+      "path": "/therealreal/conditions",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-designer": {
+      "id": "therealreal-designer",
+      "method": "GET",
+      "path": "/therealreal/designer",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "on_sale",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "available",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "newest",
+            "lowest_price",
+            "highest_price",
+            "sold",
+            "most_obsessed"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Designer slug, from the designers endpoint's slug field",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "gucci"
+        },
+        {
+          "description": "Only return items currently marked down from their original price",
+          "in": "query",
+          "name": "on_sale",
+          "type": "boolean"
+        },
+        {
+          "description": "Only return items currently available to purchase (excludes sold and waitlisted items)",
+          "in": "query",
+          "name": "available",
+          "type": "boolean"
+        },
+        {
+          "description": "Result order. Default newest. A cursor only continues the sort it came from",
+          "enum": [
+            "newest",
+            "lowest_price",
+            "highest_price",
+            "sold",
+            "most_obsessed"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_after. Omit for the first page",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-designers": {
+      "id": "therealreal-designers",
+      "method": "GET",
+      "path": "/therealreal/designers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Designer-directory department. One of: women, men, fine-jewelry, watches, art, home, kids. Defaults to women",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "women"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-listing": {
+      "id": "therealreal-listing",
+      "method": "GET",
+      "path": "/therealreal/listing",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Full product URL, as returned in a search/category/designer response's url field",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.therealreal.com/products/women/handbags/crossbody-bags/chanel-denim-pearl-crush-wallet-on-chain-wdqhu"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-search": {
+      "id": "therealreal-search",
+      "method": "GET",
+      "path": "/therealreal/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "designer_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "condition_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "price_from",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "price_to",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "on_sale",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "available",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recommended",
+            "newest",
+            "lowest_price",
+            "highest_price",
+            "sold",
+            "most_obsessed"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text keyword search",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "gucci bag"
+        },
+        {
+          "description": "Category (taxon) id, from the categories endpoint's id field",
+          "in": "query",
+          "name": "category_id",
+          "type": "string",
+          "x-example": "493"
+        },
+        {
+          "description": "Designer id, from the designers endpoint's id field",
+          "in": "query",
+          "name": "designer_id",
+          "type": "string",
+          "x-example": "127"
+        },
+        {
+          "description": "Condition grade id, from the conditions endpoint's id field",
+          "in": "query",
+          "name": "condition_id",
+          "type": "string",
+          "x-example": "20"
+        },
+        {
+          "description": "Minimum price in USD",
+          "in": "query",
+          "name": "price_from",
+          "type": "number",
+          "x-example": 100
+        },
+        {
+          "description": "Maximum price in USD",
+          "in": "query",
+          "name": "price_to",
+          "type": "number",
+          "x-example": 1000
+        },
+        {
+          "description": "Only return items currently marked down from their original price",
+          "in": "query",
+          "name": "on_sale",
+          "type": "boolean"
+        },
+        {
+          "description": "Only return items currently available to purchase (excludes sold and waitlisted items)",
+          "in": "query",
+          "name": "available",
+          "type": "boolean"
+        },
+        {
+          "description": "Result order. Default recommended. newest orders by listing recency. A cursor only continues the sort it came from",
+          "enum": [
+            "recommended",
+            "newest",
+            "lowest_price",
+            "highest_price",
+            "sold",
+            "most_obsessed"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_after. Omit for the first page",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "therealreal-similar": {
+      "id": "therealreal-similar",
+      "method": "GET",
+      "path": "/therealreal/similar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "product_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The RealReal numeric product id, from a search/category/designer/listing/collection response's id field",
+          "in": "query",
+          "name": "product_id",
+          "required": true,
+          "type": "string",
+          "x-example": "54388578"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

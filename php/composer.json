@@ -1,0 +1,47 @@
+{
+  "name": "crawlora/therealreal",
+  "description": "PHP client for Crawlora's hosted The RealReal API. Access luxury consignment listings, designer and category catalogs, and filters.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "therealreal",
+    "the-realreal",
+    "therealreal-api",
+    "the-realreal-api",
+    "therealreal-scraper",
+    "the-realreal-scraper",
+    "therealreal-data",
+    "the-realreal-data",
+    "therealreal-luxury-consignment-listings",
+    "therealreal-designer-category-catalogs",
+    "therealreal-filters"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Therealreal\\": "src/Crawlora/Therealreal/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Therealreal\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=therealreal-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-therealreal",
+    "docs": "https://github.com/Crawlora-org/crawlora-therealreal/blob/main/php/README.md"
+  }
+}
